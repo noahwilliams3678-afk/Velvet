@@ -4,41 +4,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="VELVET Entertainment — movies, music, comedy, documentaries and more.">
 <title>VELVET | Entertainment</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+html{scroll-behavior:smooth}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;position:sticky;top:0;background:#090909;z-index:10}
 .logo{font-size:28px;font-weight:bold;color:#e50926;letter-spacing:3px}
-nav a,footer a{color:#ddd;text-decoration:none;margin-left:15px;font-size:14px}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a,footer a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover,footer a:hover{color:#ff4058}
 .hero{padding:65px 7%;text-align:center;background:linear-gradient(120deg,#310812,#090909)}
 .hero h1{font-size:42px;margin:0 0 15px}
-.hero p{color:#ccc;line-height:1.6}
-button{background:#e50926;color:white;border:0;padding:14px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
+.hero p{color:#ccc;line-height:1.7}
+button{background:#e50926;color:white;border:0;padding:13px 19px;border-radius:6px;font-weight:bold;cursor:pointer}
 button:hover{background:#b9001b}
 button:disabled{opacity:.6;cursor:not-allowed}
-section{padding:35px 6%}
+section{padding:35px 6%;scroll-margin-top:90px}
 h2{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.item,.panel{background:#181818;border:1px solid #333;border-radius:10px;padding:23px 15px}
+.item,.panel,.info-card{background:#181818;border:1px solid #333;border-radius:10px;padding:22px 16px}
 .item{text-align:center}
-.item strong{display:block;color:#ff4058;margin-bottom:8px}
-.item p,.small{font-size:13px;color:#aaa;line-height:1.6}
-.panel{max-width:440px;margin:35px auto;padding:25px}
+.item strong,.info-card strong{display:block;color:#ff4058;margin-bottom:8px}
+.item p,.small,.info-card p{font-size:13px;color:#aaa;line-height:1.7}
+.panel{max-width:440px;margin:25px auto;padding:25px}
 .panel h2{text-align:center}
 .tabs{display:flex;gap:10px;margin:20px 0}
 .tabs button{flex:1}
 .secondary{background:#393939}
 .active{background:#e50926}
 label{display:block;color:#ddd;font-size:14px;margin-top:12px}
-input{width:100%;padding:14px;margin:8px 0;background:#090909;border:1px solid #444;border-radius:6px;color:white}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;background:#090909;border:1px solid #444;border-radius:6px;color:white}
+textarea{min-height:100px;resize:vertical}
 .panel button.full{width:100%;margin-top:12px}
 .link{color:#ff5268;cursor:pointer;text-decoration:underline;font-size:13px}
-#message{color:#ff9baa;font-size:14px;line-height:1.5;margin-top:15px}
-footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292929;font-size:13px}
-footer a{margin:0 8px}
+#message{color:#ff9baa;font-size:14px;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:35px 6%;color:#888;border-top:1px solid #292929;font-size:13px}
+footer a{margin:0 9px;display:inline-block}
+.banner{background:#250810;border:1px solid #63202c;padding:20px;border-radius:10px;margin:15px 0}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.action-row button{margin:3px}
+.muted{color:#aaa}
+.notice{font-size:12px;color:#aaa;line-height:1.6}
+.badge{display:inline-block;background:#3b1018;color:#ff7184;padding:5px 9px;border-radius:20px;font-size:11px}
+hr{border:0;border-top:1px solid #333;margin:20px 0}
 [hidden]{display:none!important}
+
+/* HOMEPAGE ENTERTAINMENT COLLAGE */
+.hero-gallery{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+grid-template-rows:150px 120px;
+gap:10px;
+max-width:1000px;
+margin:35px auto 5px;
+}
+.gallery-tile{
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.15);
+border-radius:12px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:8px;
+min-width:0;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+.gallery-tile .art{
+font-size:48px;
+line-height:1;
+filter:drop-shadow(0 5px 8px rgba(0,0,0,.4));
+}
+.gallery-tile strong{
+font-size:13px;
+letter-spacing:1px;
+text-shadow:0 2px 5px rgba(0,0,0,.6);
+}
+.gallery-movies{grid-column:span 2;background:linear-gradient(145deg,#8c1728,#250711 75%)}
+.gallery-music{grid-column:span 2;background:linear-gradient(145deg,#54238c,#160d35 75%)}
+.gallery-kids{grid-column:span 2;background:linear-gradient(145deg,#147d83,#07343b 75%)}
+.gallery-cartoons{grid-column:span 2;background:linear-gradient(145deg,#d47b18,#71320b 75%)}
+.gallery-comedy{grid-column:span 2;background:linear-gradient(145deg,#a52b52,#4b1027 75%)}
+.gallery-learning{grid-column:span 2;background:linear-gradient(145deg,#236caa,#102b50 75%)}
+.gallery-tile:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent 55%,rgba(0,0,0,.3));
+pointer-events:none;
+}
+.gallery-tile>*{position:relative;z-index:1}
+.gallery-note{font-size:11px!important;color:#aaa!important;margin-top:16px!important}
+
+@media(max-width:600px){
+ header{align-items:flex-start;gap:12px;flex-direction:column}
+ .hero h1{font-size:32px}
+ nav{gap:12px}
+ section{padding:28px 5%}
+ .hero-gallery{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,125px);gap:8px;margin-top:25px}
+ .gallery-tile{grid-column:span 1}
+ .gallery-tile .art{font-size:40px}
+ .gallery-tile strong{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -46,15 +119,48 @@ footer a{margin:0 8px}
 <header>
 <div class="logo">VELVET</div>
 <nav>
+<a href="#home">Home</a>
 <a href="#categories">Explore</a>
-<a href="#account">My Account</a>
+<a href="#plans">Plans</a>
+<a href="#kids">Kids</a>
+<a href="#account">Account</a>
 </nav>
 </header>
 
-<div class="hero">
+<!-- HOMEPAGE -->
+<div class="hero" id="home">
 <h1>ENTERTAINMENT WITHOUT LIMITS</h1>
 <p>Movies, music, comedy, sports and more. Your entertainment destination.</p>
 <a href="#categories"><button>EXPLORE VELVET</button></a>
+
+<!-- VISUAL ENTERTAINMENT COLLAGE -->
+<div class="hero-gallery">
+<div class="gallery-tile gallery-movies">
+<span class="art">🎬</span>
+<strong>MOVIES & TV</strong>
+</div>
+<div class="gallery-tile gallery-music">
+<span class="art">🎵</span>
+<strong>MUSIC & VIDEOS</strong>
+</div>
+<div class="gallery-tile gallery-kids">
+<span class="art">🧸</span>
+<strong>KIDS ENTERTAINMENT</strong>
+</div>
+<div class="gallery-tile gallery-cartoons">
+<span class="art">🦁</span>
+<strong>CARTOONS</strong>
+</div>
+<div class="gallery-tile gallery-comedy">
+<span class="art">😂</span>
+<strong>COMEDY</strong>
+</div>
+<div class="gallery-tile gallery-learning">
+<span class="art">📚</span>
+<strong>LEARNING</strong>
+</div>
+</div>
+<p class="gallery-note">One destination for entertainment, discovery and learning.</p>
 </div>
 
 <section id="categories">
@@ -65,21 +171,65 @@ footer a{margin:0 8px}
 <div class="item"><strong>Comedy</strong><p>Comedy and entertainment.</p></div>
 <div class="item"><strong>Documentaries</strong><p>Discover and learn.</p></div>
 <div class="item"><strong>Sports</strong><p>Sports and fitness.</p></div>
-<div class="item"><strong>Kids</strong><p>Children's entertainment.</p></div>
+<div class="item"><strong>Lifestyle</strong><p>Culture, travel and lifestyle.</p></div>
 </div>
 <p class="small">Content will become available as VELVET secures the necessary distribution rights.</p>
 </section>
 
-<section>
-<h2>Membership Plans</h2>
+<!-- FEATURED -->
+<section id="featured">
+<h2>Discover VELVET</h2>
 <div class="grid">
-<div class="item"><strong>Basic</strong><p>Explore VELVET entertainment.</p></div>
-<div class="item"><strong>Standard</strong><p>More entertainment for your membership.</p></div>
-<div class="item"><strong>Premium</strong><p>Our planned premium experience.</p></div>
+<div class="info-card"><strong>Featured Entertainment</strong><p>Discover featured movies, shows and entertainment selected for our members.</p></div>
+<div class="info-card"><strong>New Releases</strong><p>Stay updated as new licensed content is added to VELVET.</p></div>
+<div class="info-card"><strong>Popular Choices</strong><p>Explore popular entertainment across different categories.</p></div>
+<div class="info-card"><strong>Member Experience</strong><p>Enjoy a growing entertainment destination built around our members.</p></div>
 </div>
-<p class="small">Membership payments are not connected yet. No payment will be taken on this demo.</p>
 </section>
 
+<!-- PLANS -->
+<section id="plans">
+<h2>Membership Plans</h2>
+<div class="grid">
+<div class="item">
+<strong>Basic</strong>
+<p>Explore VELVET entertainment.</p>
+<span class="badge">Basic membership</span>
+</div>
+<div class="item">
+<strong>Standard</strong>
+<p>More entertainment for your membership.</p>
+<span class="badge">Standard membership</span>
+</div>
+<div class="item">
+<strong>Premium</strong>
+<p>Our planned premium experience.</p>
+<span class="badge">Premium membership</span>
+</div>
+</div>
+<p class="small">Membership payments and plan entitlements are not connected yet. No payment will be taken on this demo.</p>
+</section>
+
+<!-- KIDS -->
+<section id="kids">
+<h2>VELVET Kids</h2>
+<div class="banner">
+<h3>A special place for younger viewers</h3>
+<p class="muted">A planned children's entertainment area with cartoons, educational shows and children's songs.</p>
+<div class="action-row">
+<button type="button" onclick="kidsInfo()">Explore Kids</button>
+</div>
+<p id="kidsMessage" class="small"></p>
+</div>
+<div class="grid">
+<div class="item"><strong>Cartoons</strong><p>Children's animated entertainment.</p></div>
+<div class="item"><strong>Learning</strong><p>Educational content for young viewers.</p></div>
+<div class="item"><strong>Children's Music</strong><p>Songs and music videos for kids.</p></div>
+</div>
+<p class="notice">Parental controls and age-restricted access are planned features and are not yet enforced by a secure backend.</p>
+</section>
+
+<!-- ACCOUNT -->
 <section id="account">
 <div class="panel">
 <h2 id="formTitle">Welcome to VELVET</h2>
@@ -94,25 +244,22 @@ footer a{margin:0 8px}
 <div id="loginForm">
 <label for="loginEmail">Email address</label>
 <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email">
-
 <label for="loginPassword">Password</label>
 <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password">
-
 <p style="text-align:right"><span class="link" id="forgotLink">Forgot password?</span></p>
 <button class="full" id="loginButton" type="button">SIGN IN</button>
 </div>
 
 <div id="signupForm" hidden>
+<label for="signupName">Full name</label>
+<input id="signupName" type="text" placeholder="Enter your full name" autocomplete="name">
 <label for="signupEmail">Email address</label>
 <input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email">
-
 <label for="signupPassword">Create password</label>
 <input id="signupPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password">
-
 <label for="signupConfirm">Confirm password</label>
 <input id="signupConfirm" type="password" placeholder="Enter password again" autocomplete="new-password">
-
-<p class="small">By creating an account, you agree to our Terms of Service and Privacy Policy. These documents must be reviewed before VELVET launches commercially.</p>
+<p class="small">By creating an account, you agree to our Terms of Service and Privacy Policy.</p>
 <button class="full" id="signupButton" type="button">CREATE MY ACCOUNT</button>
 </div>
 
@@ -122,6 +269,12 @@ footer a{margin:0 8px}
 <button class="full" id="resetButton" type="button">SEND RESET LINK</button>
 <p class="small"><span class="link" id="backLogin">Back to Login</span></p>
 </div>
+
+<div id="resendArea" hidden>
+<hr>
+<p class="small">Haven't received your confirmation email?</p>
+<button class="full" id="resendButton" type="button">RESEND CONFIRMATION EMAIL</button>
+</div>
 </div>
 
 <div id="signedIn" hidden>
@@ -130,25 +283,162 @@ footer a{margin:0 8px}
 <p class="small">You are signed in to your VELVET account.</p>
 <button class="full" id="logoutButton" type="button">SIGN OUT</button>
 </div>
-
 <p id="message" aria-live="polite"></p>
 </div>
 </section>
 
+<!-- MEMBER DASHBOARD -->
+<section id="dashboard">
+<h2>Member Dashboard</h2>
+<div id="dashboardLocked" class="banner">
+<h3>Your VELVET member area</h3>
+<p class="muted">Sign in to access your account dashboard.</p>
+<a href="#account"><button type="button">LOGIN TO CONTINUE</button></a>
+</div>
+<div id="dashboardContent" hidden>
+<div class="grid">
+<div class="info-card"><strong>My Profile</strong><p id="profileEmail">Your account email will appear here.</p></div>
+<div class="info-card"><strong>Membership</strong><p>Membership plan status: Not activated.</p></div>
+<div class="info-card"><strong>Watchlist</strong><p>Your saved entertainment will appear here when content services are connected.</p></div>
+<div class="info-card"><strong>Viewing History</strong><p>Your viewing history will be available when streaming is connected.</p></div>
+</div>
+<div class="banner">
+<h3>Account Settings</h3>
+<p class="muted">Manage your VELVET account through the secure account system.</p>
+<button type="button" onclick="accountHelp()">Account Help</button>
+<p id="accountHelpMessage" class="small"></p>
+</div>
+</div>
+</section>
+
+<!-- WATCHLIST -->
+<section id="watchlist">
+<h2>My Watchlist</h2>
+<div class="banner">
+<p class="muted">Save your favourite movies and shows in one place. Your watchlist will become active when VELVET's content catalogue and database are connected.</p>
+</div>
+</section>
+
+<!-- CUSTOMER SUPPORT -->
+<section id="support">
+<h2>Customer Support</h2>
+<div class="grid">
+<div class="info-card"><strong>Account Assistance</strong><p>Get help with signing in, registration and account access.</p></div>
+<div class="info-card"><strong>Membership Questions</strong><p>Find answers about membership plans and billing.</p></div>
+<div class="info-card"><strong>Technical Support</strong><p>Get help with website and playback issues.</p></div>
+</div>
+<div class="panel">
+<h3>Contact VELVET</h3>
+<p class="small">Send us a message using your email application.</p>
+<label for="contactName">Your name</label>
+<input id="contactName" placeholder="Your name">
+<label for="contactEmail">Your email</label>
+<input id="contactEmail" type="email" placeholder="Your email address">
+<label for="contactMessage">Message</label>
+<textarea id="contactMessage" placeholder="How can we help you?"></textarea>
+<button class="full" type="button" onclick="sendContact()">SEND MESSAGE</button>
+<p class="notice">The contact form opens your email application. A real company support inbox must be configured before launch.</p>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="info-card">
+<strong>How do I create a VELVET account?</strong>
+<p>Select Create Account, enter your details and follow the email confirmation instructions.</p>
+</div>
+<div class="info-card">
+<strong>How do I sign in?</strong>
+<p>Use the email address and password you registered with.</p>
+</div>
+<div class="info-card">
+<strong>What if I forget my password?</strong>
+<p>Use the Forgot Password link on the login screen to request a reset email.</p>
+</div>
+<div class="info-card">
+<strong>Can I watch movies right now?</strong>
+<p>The current website is a demonstration. Streaming will be activated when licensed content and hosting are connected.</p>
+</div>
+<div class="info-card">
+<strong>Does VELVET accept payments?</strong>
+<p>Payment processing is not yet connected.</p>
+</div>
+</section>
+
+<!-- COMPANY -->
+<section id="company">
+<h2>About VELVET</h2>
+<div class="banner">
+<h3>Entertainment. Connection. Experience.</h3>
+<p class="muted">VELVET is being developed as an entertainment membership platform for audiences in Ghana, the United States and beyond. Our goal is to bring different forms of entertainment together in one convenient destination.</p>
+</div>
+</section>
+
+<!-- POLICIES -->
+<section id="policies">
+<h2>Policies & Information</h2>
+<div class="grid">
+<div class="info-card" id="terms">
+<strong>Terms of Service</strong>
+<p>Our terms will explain membership rules, acceptable use, content availability and account responsibilities.</p>
+</div>
+<div class="info-card" id="privacy">
+<strong>Privacy Policy</strong>
+<p>Our privacy policy will explain what customer information is collected, how it is used, and how it is protected.</p>
+</div>
+<div class="info-card" id="refund">
+<strong>Refund Policy</strong>
+<p>Our refund policy will explain billing, cancellations and eligible refunds once payments are introduced.</p>
+</div>
+<div class="info-card">
+<strong>Content Rights</strong>
+<p>VELVET will distribute content only with appropriate licences and permissions.</p>
+</div>
+</div>
+<p class="notice">These are policy descriptions, not complete legal policies. Final terms must be written and reviewed before commercial launch.</p>
+</section>
+
+<!-- ADMIN INTERFACE -->
+<section id="admin">
+<h2>Administration</h2>
+<div class="banner">
+<h3>VELVET Management</h3>
+<p class="muted">A planned management area for authorised staff to manage content, members and customer support.</p>
+<p class="notice">This is an informational preview only. It does not provide administrator access or secure management functions. A protected backend with administrator roles is required.</p>
+</div>
+<div class="grid">
+<div class="info-card"><strong>Content Management</strong><p>Manage approved movies, shows and entertainment listings.</p></div>
+<div class="info-card"><strong>Member Management</strong><p>Manage member accounts and membership status.</p></div>
+<div class="info-card"><strong>Subscription Management</strong><p>Review membership plans and payment records.</p></div>
+<div class="info-card"><strong>Support Management</strong><p>Organise and respond to customer enquiries.</p></div>
+</div>
+</section>
+
 <footer>
-<p><strong>VELVET Entertainment</strong></p>
+<p><strong class="logo">VELVET</strong></p>
+<p>Entertainment without limits.</p>
+<p>
+<a href="#company">About Us</a>
+<a href="#support">Contact</a>
+<a href="#faq">FAQs</a>
+<a href="#terms">Terms</a>
+<a href="#privacy">Privacy</a>
+<a href="#refund">Refunds</a>
+</p>
 <p>© 2026 VELVET. All rights reserved.</p>
-<p><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="mailto:support@example.com">Support</a></p>
-<p class="small">Entertainment membership demo. Replace the sample support address before launch.</p>
+<p class="small">Ghana | United States | Worldwide</p>
 </footer>
 
 <script>
 const SUPABASE_URL="https://utbgmyemgpcijwwvysnw.supabase.co";
 const SUPABASE_KEY="sb_publishable_6LlwUsI-e8PjGnxDYae20Q_-x8M2wZA";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 const message=$("message");
+const redirectURL="https://noahwilliams3678-afk.github.io/Velvet/";
+
+let lastSignupEmail="";
 
 function say(text){message.textContent=text;}
 
@@ -160,6 +450,7 @@ $("loginTab").className=mode==="login"?"active":"secondary";
 $("signupTab").className=mode==="signup"?"active":"secondary";
 $("loginTab").hidden=mode==="reset";
 $("signupTab").hidden=mode==="reset";
+$("resendArea").hidden=mode!=="login"||!lastSignupEmail;
 $("formTitle").textContent=mode==="login"?"Welcome Back":mode==="signup"?"Create Your Account":"Reset Your Password";
 $("formDescription").textContent=mode==="login"?"Sign in to continue to VELVET.":mode==="signup"?"Join VELVET and create your membership.":"We will send you a password reset link.";
 say("");
@@ -168,11 +459,21 @@ say("");
 function showAccount(user){
 $("signedOut").hidden=!!user;
 $("signedIn").hidden=!user;
-if(user)$("welcome").textContent="Signed in as "+user.email;
+$("dashboardLocked").hidden=!!user;
+$("dashboardContent").hidden=!user;
+if(user){
+$("welcome").textContent="Signed in as "+user.email;
+$("profileEmail").textContent=user.email;
+}
 }
 
 function validEmail(email){
 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function setLoading(button,loading,label){
+button.disabled=loading;
+button.textContent=loading?"PLEASE WAIT...":label;
 }
 
 $("loginTab").onclick=()=>switchMode("login");
@@ -180,69 +481,23 @@ $("signupTab").onclick=()=>switchMode("signup");
 $("forgotLink").onclick=()=>switchMode("reset");
 $("backLogin").onclick=()=>switchMode("login");
 
-$("loginButton").onclick=async()=>{
-const email=$("loginEmail").value.trim();
-const password=$("loginPassword").value;
-if(!validEmail(email)||!password){say("Enter a valid email address and password.");return;}
-say("Signing you in...");
-const {data,error}=await client.auth.signInWithPassword({email,password});
-if(error){say(error.message);return;}
-say("You are signed in successfully.");
-showAccount(data.user);
-};
-
 $("signupButton").onclick=async()=>{
+const button=$("signupButton");
+const name=$("signupName").value.trim();
 const email=$("signupEmail").value.trim();
 const password=$("signupPassword").value;
 const confirm=$("signupConfirm").value;
+
+if(!name){say("Please enter your full name.");return;}
 if(!validEmail(email)){say("Please enter a valid email address.");return;}
 if(password.length<6){say("Your password must contain at least 6 characters.");return;}
 if(password!==confirm){say("Your passwords do not match.");return;}
-say("Creating your account...");
+
+setLoading(button,true,"CREATE MY ACCOUNT");
+say("Creating your VELVET account...");
+
+try{
 const {data,error}=await client.auth.signUp({
 email,password,
-options:{emailRedirectTo:"https://noahwilliams3678-afk.github.io/Velvet/"}
-});
-if(error){say(error.message);return;}
-if(data.session){
-say("Your account has been created. Welcome to VELVET!");
-showAccount(data.user);
-}else{
-say("Account created. Please check your email and click the confirmation link before signing in.");
-switchMode("login");
-}
-};
-
-$("resetButton").onclick=async()=>{
-const email=$("resetEmail").value.trim();
-if(!validEmail(email)){say("Enter a valid email address.");return;}
-say("Sending password reset email...");
-const {error}=await client.auth.resetPasswordForEmail(email,{
-redirectTo:"https://noahwilliams3678-afk.github.io/Velvet/"
-});
-if(error){say(error.message);return;}
-say("If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.");
-};
-
-$("logoutButton").onclick=async()=>{
-const {error}=await client.auth.signOut();
-if(error){say(error.message);return;}
-showAccount(null);
-switchMode("login");
-say("You have signed out successfully.");
-};
-
-async function checkSession(){
-const {data,error}=await client.auth.getSession();
-if(error){say(error.message);return;}
-showAccount(data.session?data.session.user:null);
-}
-
-client.auth.onAuthStateChange((_event,session)=>{
-showAccount(session?session.user:null);
-});
-
-checkSession();
-</script>
-</body>
-</html>
+options:{
+data:{full_name
