@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="VELVET Entertainment - movies, music, comedy, documentaries and more.">
 <title>VELVET | Entertainment</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -57,11 +56,11 @@ form{margin:0}
 a{color:#ff555d}
 footer{padding:30px 6%;border-top:1px solid #292929;color:#aaa;text-align:center;line-height:1.8}
 @media(max-width:650px){
- header{padding:15px 4%;flex-wrap:wrap;gap:12px}
- nav{width:100%;display:flex;flex-wrap:wrap;gap:12px}
- nav a{margin:0}
- .tiles{grid-template-columns:repeat(2,1fr)}
- .hero{padding-top:45px}
+header{padding:15px 4%;flex-wrap:wrap;gap:12px}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:12px}
+nav a{margin:0}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.hero{padding-top:45px}
 }
 </style>
 </head>
@@ -69,153 +68,158 @@ footer{padding:30px 6%;border-top:1px solid #292929;color:#aaa;text-align:center
 <body>
 
 <header>
- <div class="logo">VELVET</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#explore">Explore</a>
-  <a href="#plans">Membership</a>
-  <a href="#kids">Kids</a>
-  <a href="#account">Account</a>
- </nav>
+<div class="logo">VELVET</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#explore">Explore</a>
+<a href="#plans">Membership</a>
+<a href="#kids">Kids</a>
+<a href="#account">Account</a>
+</nav>
 </header>
 
 <main>
-<section class="hero" id="home">
- <h1>Welcome to <span>VELVET</span></h1>
- <p>Your entertainment destination. Discover movies, music, cartoons, comedy, documentaries and much more, all in one place.</p>
- <a href="#explore"><button>Explore Entertainment</button></a>
 
- <div class="tiles">
-  <div class="tile"><span>🎬</span><strong>Movies & TV</strong></div>
-  <div class="tile"><span>🎵</span><strong>Music & Videos</strong></div>
-  <div class="tile"><span>🧸</span><strong>Kids Entertainment</strong></div>
-  <div class="tile"><span>🎨</span><strong>Cartoons</strong></div>
-  <div class="tile"><span>😂</span><strong>Comedy</strong></div>
-  <div class="tile"><span>📚</span><strong>Learning</strong></div>
- </div>
+<section class="hero" id="home">
+<h1>Welcome to <span>VELVET</span></h1>
+<p>Your entertainment destination. Discover movies, music, cartoons, comedy, documentaries and much more, all in one place.</p>
+<a href="#explore"><button>Explore Entertainment</button></a>
+
+<div class="tiles">
+<div class="tile"><span>🎬</span><strong>Movies & TV</strong></div>
+<div class="tile"><span>🎵</span><strong>Music & Videos</strong></div>
+<div class="tile"><span>🧸</span><strong>Kids Entertainment</strong></div>
+<div class="tile"><span>🎨</span><strong>Cartoons</strong></div>
+<div class="tile"><span>😂</span><strong>Comedy</strong></div>
+<div class="tile"><span>📚</span><strong>Learning</strong></div>
+</div>
 </section>
 
 <section id="explore">
- <h2>Explore Entertainment</h2>
- <p class="muted">Find something enjoyable for every mood and every member of the family.</p>
- <div class="cards">
-  <div class="card"><h3>🎬 Movies & TV</h3><p class="muted">Discover movies and television entertainment.</p></div>
-  <div class="card"><h3>🎧 Music</h3><p class="muted">Enjoy music and music videos.</p></div>
-  <div class="card"><h3>😂 Comedy</h3><p class="muted">Enjoy comedy and funny entertainment.</p></div>
-  <div class="card"><h3>🌍 Documentaries</h3><p class="muted">Explore real stories and discoveries.</p></div>
-  <div class="card"><h3>⚽ Sports</h3><p class="muted">Discover sports and fitness content.</p></div>
-  <div class="card"><h3>🎨 Cartoons</h3><p class="muted">Discover animated entertainment.</p></div>
- </div>
+<h2>Explore Entertainment</h2>
+<p class="muted">Find something enjoyable for every mood and every member of the family.</p>
+<div class="cards">
+<div class="card"><h3>🎬 Movies & TV</h3><p class="muted">Discover movies and television entertainment.</p></div>
+<div class="card"><h3>🎧 Music</h3><p class="muted">Enjoy music and music videos.</p></div>
+<div class="card"><h3>😂 Comedy</h3><p class="muted">Enjoy comedy and funny entertainment.</p></div>
+<div class="card"><h3>🌍 Documentaries</h3><p class="muted">Explore real stories and discoveries.</p></div>
+<div class="card"><h3>⚽ Sports</h3><p class="muted">Discover sports and fitness content.</p></div>
+<div class="card"><h3>🎨 Cartoons</h3><p class="muted">Discover animated entertainment.</p></div>
+</div>
 </section>
 
 <section id="kids">
- <h2>VELVET Kids 🧸</h2>
- <div class="card">
-  <h3>A special place for young viewers</h3>
-  <p class="muted">A dedicated area planned for children's cartoons, songs, stories and learning entertainment.</p>
-  <p class="muted">Children's access and parental controls must be configured before this section is used for real content.</p>
- </div>
+<h2>VELVET Kids 🧸</h2>
+<div class="card">
+<h3>A special place for young viewers</h3>
+<p class="muted">A dedicated area planned for children's cartoons, songs, stories and learning entertainment.</p>
+<p class="muted">Children's access and parental controls must be configured before this section is used for real content.</p>
+</div>
 </section>
 
 <section id="plans">
- <h2>Choose Your Membership</h2>
- <p class="muted">Explore the membership options planned for VELVET.</p>
- <div class="cards">
-  <div class="card"><h3>Basic</h3><div class="price">Basic</div><p class="muted">Essential entertainment access.</p></div>
-  <div class="card"><h3>Standard</h3><div class="price">Standard</div><p class="muted">More entertainment choices.</p></div>
-  <div class="card"><h3>Premium</h3><div class="price">Premium</div><p class="muted">The premium membership experience.</p></div>
- </div>
- <p class="muted">Membership payments are not connected yet. No payment will be taken through these plan displays.</p>
+<h2>Choose Your Membership</h2>
+<p class="muted">Explore the membership options planned for VELVET.</p>
+<div class="cards">
+<div class="card"><h3>Basic</h3><div class="price">Basic</div><p class="muted">Essential entertainment access.</p></div>
+<div class="card"><h3>Standard</h3><div class="price">Standard</div><p class="muted">More entertainment choices.</p></div>
+<div class="card"><h3>Premium</h3><div class="price">Premium</div><p class="muted">The premium membership experience.</p></div>
+</div>
+<p class="muted">Membership payments are not connected yet. No payment will be taken through these plan displays.</p>
 </section>
 
 <section class="auth-section" id="account">
- <div class="auth-box">
-  <h2 id="formTitle">Welcome Back</h2>
-  <p class="muted" id="formDescription">Sign in to continue to VELVET.</p>
+<div class="auth-box">
+<h2 id="formTitle">Welcome Back</h2>
+<p class="muted" id="formDescription">Sign in to continue to VELVET.</p>
 
-  <div class="tabs" id="tabs">
-   <button type="button" id="loginTab" class="active">Login</button>
-   <button type="button" id="signupTab" class="secondary">Create Account</button>
-  </div>
+<div class="tabs" id="tabs">
+<button type="button" id="loginTab" class="active">Login</button>
+<button type="button" id="signupTab" class="secondary">Create Account</button>
+</div>
 
-  <div id="message" class="message" role="status" aria-live="polite"></div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
 
-  <form id="loginForm">
-   <label for="loginEmail">Email Address</label>
-   <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+<form id="loginForm">
+<label for="loginEmail">Email Address</label>
+<input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
 
-   <label for="loginPassword">Password</label>
-   <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
 
-   <button class="form-button" id="loginButton" type="submit">Login</button>
-   <p><a href="#" id="forgotLink">Forgot your password?</a></p>
-   <div id="resendArea" class="hidden">
-    <p class="muted">Didn't receive your confirmation email?</p>
-    <button type="button" id="resendButton" class="secondary">Resend Confirmation Email</button>
-   </div>
-  </form>
+<button class="form-button" id="loginButton" type="submit">Login</button>
+<p><a href="#" id="forgotLink">Forgot your password?</a></p>
 
-  <form id="signupForm" class="hidden">
-   <label for="fullName">Full Name</label>
-   <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+<div id="resendArea" class="hidden">
+<p class="muted">Didn't receive your confirmation email?</p>
+<button type="button" id="resendButton" class="secondary">Resend Confirmation Email</button>
+</div>
+</form>
 
-   <label for="signupEmail">Email Address</label>
-   <input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
+<form id="signupForm" class="hidden">
+<label for="fullName">Full Name</label>
+<input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
 
-   <label for="signupPassword">Create Password</label>
-   <input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+<label for="signupEmail">Email Address</label>
+<input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
 
-   <label for="confirmPassword">Confirm Password</label>
-   <input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" minlength="8" required>
+<label for="signupPassword">Create Password</label>
+<input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
 
-   <button class="form-button" id="signupButton" type="submit">Create Account</button>
-  </form>
+<label for="confirmPassword">Confirm Password</label>
+<input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" minlength="8" required>
 
-  <form id="resetForm" class="hidden">
-   <label for="resetEmail">Email Address</label>
-   <input id="resetEmail" type="email" placeholder="Enter your registered email" required>
-   <button class="form-button" id="resetButton" type="submit">Send Password Reset Link</button>
-   <p><a href="#" id="backLogin">Back to Login</a></p>
-  </form>
+<button class="form-button" id="signupButton" type="submit">Create Account</button>
+</form>
 
-  <div id="dashboard" class="hidden">
-   <h3>Welcome to your VELVET account!</h3>
-   <p id="memberEmail" class="muted"></p>
-   <p class="muted">Your account is signed in successfully.</p>
-   <button type="button" id="logoutButton">Sign Out</button>
-  </div>
- </div>
+<form id="resetForm" class="hidden">
+<label for="resetEmail">Email Address</label>
+<input id="resetEmail" type="email" placeholder="Enter your registered email" required>
+<button class="form-button" id="resetButton" type="submit">Send Password Reset Link</button>
+<p><a href="#" id="backLogin">Back to Login</a></p>
+</form>
+
+<div id="dashboard" class="hidden">
+<h3>Welcome to your VELVET account!</h3>
+<p id="memberEmail" class="muted"></p>
+<p class="muted">Your account is signed in successfully.</p>
+<button type="button" id="logoutButton">Sign Out</button>
+</div>
+
+</div>
 </section>
 
 <section>
- <h2>Discover VELVET</h2>
- <p class="muted">VELVET brings entertainment categories together in one convenient destination, designed for viewers in Ghana, the United States and beyond.</p>
+<h2>Discover VELVET</h2>
+<p class="muted">VELVET brings entertainment categories together in one convenient destination, designed for viewers in Ghana, the United States and beyond.</p>
 </section>
 
 <section>
- <h2>Frequently Asked Questions</h2>
- <div class="card">
-  <h3>How do I create an account?</h3>
-  <p class="muted">Open the Account section, select Create Account, enter your details and follow the email confirmation instructions.</p>
-  <h3>Can I watch on my phone?</h3>
-  <p class="muted">The website is designed to work on mobile phones and computers.</p>
-  <h3>Is VELVET Kids separate?</h3>
-  <p class="muted">A dedicated Kids area is planned, with parental controls to be configured before launch.</p>
- </div>
+<h2>Frequently Asked Questions</h2>
+<div class="card">
+<h3>How do I create an account?</h3>
+<p class="muted">Open the Account section, select Create Account, enter your details and follow the email confirmation instructions.</p>
+<h3>Can I watch on my phone?</h3>
+<p class="muted">The website is designed to work on mobile phones and computers.</p>
+<h3>Is VELVET Kids separate?</h3>
+<p class="muted">A dedicated Kids area is planned, with parental controls to be configured before launch.</p>
+</div>
 </section>
 
 </main>
 
 <footer>
- <strong style="color:#e50914;font-size:22px">VELVET</strong>
- <p>Entertainment for everyone.</p>
- <p>Movies • Music • Comedy • Documentaries • Kids</p>
- <p>© 2026 VELVET Entertainment. All rights reserved.</p>
+<strong style="color:#e50914;font-size:22px">VELVET</strong>
+<p>Entertainment for everyone.</p>
+<p>Movies • Music • Comedy • Documentaries • Kids</p>
+<p>© 2026 VELVET Entertainment. All rights reserved.</p>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://utbgmyemgpcijwwvysnw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_6LlwUsl-e8PjGnxDYae20Q_-x8M2wZA";
+
+/* Corrected key: uppercase I immediately before the hyphen */
+const SUPABASE_KEY = "sb_publishable_6LlwUsI-e8PjGnxDYae20Q_-x8M2wZA";
 
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -223,212 +227,220 @@ const $ = id => document.getElementById(id);
 let lastSignupEmail = "";
 
 function say(message) {
- $("message").textContent = message;
+$("message").textContent = message;
 }
 
 function switchMode(mode) {
- $("loginForm").classList.toggle("hidden", mode !== "login");
- $("signupForm").classList.toggle("hidden", mode !== "signup");
- $("resetForm").classList.toggle("hidden", mode !== "reset");
- $("tabs").classList.toggle("hidden", mode === "reset");
- $("loginTab").className = mode === "login" ? "active" : "secondary";
- $("signupTab").className = mode === "signup" ? "active" : "secondary";
- $("formTitle").textContent =
-  mode === "login" ? "Welcome Back" :
-  mode === "signup" ? "Create Your Account" : "Reset Your Password";
- $("formDescription").textContent =
-  mode === "login" ? "Sign in to continue to VELVET." :
-  mode === "signup" ? "Join VELVET and create your account." :
-  "Enter your email to receive a password reset link.";
- $("resendArea").classList.toggle("hidden", mode !== "login" || !lastSignupEmail);
- say("");
+$("loginForm").classList.toggle("hidden", mode !== "login");
+$("signupForm").classList.toggle("hidden", mode !== "signup");
+$("resetForm").classList.toggle("hidden", mode !== "reset");
+$("tabs").classList.toggle("hidden", mode === "reset");
+
+$("loginTab").className = mode === "login" ? "active" : "secondary";
+$("signupTab").className = mode === "signup" ? "active" : "secondary";
+
+$("formTitle").textContent =
+mode === "login" ? "Welcome Back" :
+mode === "signup" ? "Create Your Account" : "Reset Your Password";
+
+$("formDescription").textContent =
+mode === "login" ? "Sign in to continue to VELVET." :
+mode === "signup" ? "Join VELVET and create your account." :
+"Enter your email to receive a password reset link.";
+
+$("resendArea").classList.toggle("hidden", mode !== "login" || !lastSignupEmail);
+say("");
 }
 
 function showAccount(user) {
- $("loginForm").classList.add("hidden");
- $("signupForm").classList.add("hidden");
- $("resetForm").classList.add("hidden");
- $("tabs").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
- $("formTitle").textContent = "My VELVET Account";
- $("formDescription").textContent = "You are signed in.";
- $("memberEmail").textContent = user.email || "";
- say("");
+$("loginForm").classList.add("hidden");
+$("signupForm").classList.add("hidden");
+$("resetForm").classList.add("hidden");
+$("tabs").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+
+$("formTitle").textContent = "My VELVET Account";
+$("formDescription").textContent = "You are signed in.";
+$("memberEmail").textContent = user.email || "";
+say("");
 }
 
 function setLoading(button, loading, label) {
- button.disabled = loading;
- button.textContent = loading ? "Please wait..." : label;
+button.disabled = loading;
+button.textContent = loading ? "Please wait..." : label;
 }
 
 $("loginTab").addEventListener("click", () => switchMode("login"));
 $("signupTab").addEventListener("click", () => switchMode("signup"));
 
 $("forgotLink").addEventListener("click", event => {
- event.preventDefault();
- switchMode("reset");
+event.preventDefault();
+switchMode("reset");
 });
 
 $("backLogin").addEventListener("click", event => {
- event.preventDefault();
- switchMode("login");
+event.preventDefault();
+switchMode("login");
 });
 
 $("signupForm").addEventListener("submit", async event => {
- event.preventDefault();
+event.preventDefault();
 
- const fullName = $("fullName").value.trim();
- const email = $("signupEmail").value.trim();
- const password = $("signupPassword").value;
- const confirmPassword = $("confirmPassword").value;
- const button = $("signupButton");
+const fullName = $("fullName").value.trim();
+const email = $("signupEmail").value.trim();
+const password = $("signupPassword").value;
+const confirmPassword = $("confirmPassword").value;
+const button = $("signupButton");
 
- if (password.length < 8) {
-  say("Your password must contain at least 8 characters.");
-  return;
- }
+if (password.length < 8) {
+say("Your password must contain at least 8 characters.");
+return;
+}
 
- if (password !== confirmPassword) {
-  say("Your passwords do not match. Please check them.");
-  return;
- }
+if (password !== confirmPassword) {
+say("Your passwords do not match. Please check them.");
+return;
+}
 
- setLoading(button, true, "Create Account");
+setLoading(button, true, "Create Account");
 
- try {
-  const { data, error } = await client.auth.signUp({
-   email,
-   password,
-   options: {
-    data: { full_name: fullName },
-    emailRedirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
-   }
-  });
+try {
+const { data, error } = await client.auth.signUp({
+email: email,
+password: password,
+options: {
+data: { full_name: fullName },
+emailRedirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
+}
+});
 
-  if (error) throw error;
+if (error) throw error;
 
-  lastSignupEmail = email;
-  $("loginEmail").value = email;
-  $("resendArea").classList.remove("hidden");
+lastSignupEmail = email;
+$("loginEmail").value = email;
+$("resendArea").classList.remove("hidden");
 
-  if (data.session) {
-   showAccount(data.user);
-   say("Your account has been created successfully.");
-  } else {
-   switchMode("login");
-   say("Your account registration was submitted. Check your email for the confirmation link before logging in.");
-  }
+if (data.session) {
+showAccount(data.user);
+say("Your account has been created successfully.");
+} else {
+switchMode("login");
+say("Your registration was submitted. Check your email for the confirmation link before logging in.");
+}
 
- } catch (error) {
-  say(error.message || "Unable to create your account. Please try again.");
- } finally {
-  setLoading(button, false, "Create Account");
- }
+} catch (error) {
+say(error.message || "Unable to create your account. Please try again.");
+} finally {
+setLoading(button, false, "Create Account");
+}
 });
 
 $("loginForm").addEventListener("submit", async event => {
- event.preventDefault();
+event.preventDefault();
 
- const email = $("loginEmail").value.trim();
- const password = $("loginPassword").value;
- const button = $("loginButton");
+const email = $("loginEmail").value.trim();
+const password = $("loginPassword").value;
+const button = $("loginButton");
 
- setLoading(button, true, "Login");
+setLoading(button, true, "Login");
 
- try {
-  const { data, error } = await client.auth.signInWithPassword({
-   email,
-   password
-  });
+try {
+const { data, error } = await client.auth.signInWithPassword({
+email: email,
+password: password
+});
 
-  if (error) throw error;
+if (error) throw error;
 
-  showAccount(data.user);
-  say("You are now signed in to VELVET.");
+showAccount(data.user);
+say("You are now signed in to VELVET.");
 
- } catch (error) {
-  say(error.message || "Login failed. Please check your email and password.");
- } finally {
-  setLoading(button, false, "Login");
- }
+} catch (error) {
+say(error.message || "Login failed. Please check your email and password.");
+} finally {
+setLoading(button, false, "Login");
+}
 });
 
 $("resendButton").addEventListener("click", async () => {
- if (!lastSignupEmail) {
-  say("Enter your email address first.");
-  return;
- }
+if (!lastSignupEmail) {
+say("Enter your email address first.");
+return;
+}
 
- const button = $("resendButton");
- setLoading(button, true, "Resend Confirmation Email");
+const button = $("resendButton");
+setLoading(button, true, "Resend Confirmation Email");
 
- try {
-  const { error } = await client.auth.resend({
-   type: "signup",
-   email: lastSignupEmail,
-   options: {
-    emailRedirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
-   }
-  });
+try {
+const { error } = await client.auth.resend({
+type: "signup",
+email: lastSignupEmail,
+options: {
+emailRedirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
+}
+});
 
-  if (error) throw error;
-  say("If your account needs confirmation, a new confirmation email has been requested. Check your inbox and spam folder.");
- } catch (error) {
-  say(error.message || "Unable to resend the confirmation email.");
- } finally {
-  setLoading(button, false, "Resend Confirmation Email");
- }
+if (error) throw error;
+
+say("A confirmation email has been requested. Check your inbox and spam folder.");
+} catch (error) {
+say(error.message || "Unable to resend the confirmation email.");
+} finally {
+setLoading(button, false, "Resend Confirmation Email");
+}
 });
 
 $("resetForm").addEventListener("submit", async event => {
- event.preventDefault();
+event.preventDefault();
 
- const email = $("resetEmail").value.trim();
- const button = $("resetButton");
- setLoading(button, true, "Send Password Reset Link");
+const email = $("resetEmail").value.trim();
+const button = $("resetButton");
 
- try {
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-   redirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
-  });
+setLoading(button, true, "Send Password Reset Link");
 
-  if (error) throw error;
-  say("If an account exists for this email, a password reset link has been requested. Check your inbox.");
- } catch (error) {
-  say(error.message || "Unable to request a password reset.");
- } finally {
-  setLoading(button, false, "Send Password Reset Link");
- }
+try {
+const { error } = await client.auth.resetPasswordForEmail(email, {
+redirectTo: "https://noahwilliams3678-afk.github.io/Velvet/"
+});
+
+if (error) throw error;
+
+say("If an account exists for this email, a password reset link has been requested. Check your inbox.");
+} catch (error) {
+say(error.message || "Unable to request a password reset.");
+} finally {
+setLoading(button, false, "Send Password Reset Link");
+}
 });
 
 $("logoutButton").addEventListener("click", async () => {
- const { error } = await client.auth.signOut();
+const { error } = await client.auth.signOut();
 
- if (error) {
-  say(error.message);
-  return;
- }
+if (error) {
+say(error.message);
+return;
+}
 
- $("dashboard").classList.add("hidden");
- switchMode("login");
- say("You have signed out successfully.");
+$("dashboard").classList.add("hidden");
+switchMode("login");
+say("You have signed out successfully.");
 });
 
 client.auth.onAuthStateChange((event, session) => {
- if (session && session.user) {
-  showAccount(session.user);
- } else if (event === "SIGNED_OUT") {
-  $("dashboard").classList.add("hidden");
-  switchMode("login");
- }
+if (session && session.user) {
+showAccount(session.user);
+} else if (event === "SIGNED_OUT") {
+$("dashboard").classList.add("hidden");
+switchMode("login");
+}
 });
 
 async function checkSession() {
- const { data, error } = await client.auth.getSession();
+const { data, error } = await client.auth.getSession();
 
- if (!error && data.session) {
-  showAccount(data.session.user);
- }
+if (!error && data.session) {
+showAccount(data.session.user);
+}
 }
 
 checkSession();
